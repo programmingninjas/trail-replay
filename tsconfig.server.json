@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist/server"
+  },
+  "include": ["src/server.ts", "src/archives.ts", "src/export-video.ts", "src/gpx.ts", "src/replay.ts"]
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111a29" />
+    <meta name="description" content="Turn a GPX workout into a 3D flyover you can replay and share." />
+    <title>Trail Replay</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Trail Replay home"><span class="brand-mark" aria-hidden="true"></span>Trail Replay</a>
+      <a class="header-help" href="https://support.strava.com/en-us/articles/15401919-how-do-i-export-my-strava-data" target="_blank" rel="noopener">Strava GPX guide <span aria-hidden="true">↗</span></a>
+    </header>
+    <main class="studio">
+      <div class="workbench">
+        <section class="viewer" aria-label="Route replay">
+          <div class="map-stage">
+            <div id="map" aria-label="Interactive terrain map of the route"></div>
+            <div id="map-message" class="map-message" role="status">Loading demo map</div>
+            <dl class="telemetry" id="telemetry" hidden>
+              <div><dt>Speed</dt><dd><b data-speed></b> <span>km/h</span></dd></div>
+              <div><dt>Distance</dt><dd><b data-distance></b> <span>km</span></dd></div>
+            </dl>
+            <div class="map-credits" id="map-credits" hidden>
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://mapterhorn.com/attribution/" target="_blank" rel="noopener">Terrain by Mapterhorn</a>
+              <span id="terrain-credit" hidden></span>
+              <a class="imagery-credit" id="satellite-credit" href="https://cloudless.eox.at" target="_blank" rel="noopener" hidden>EOxCloudless by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017)</a>
+              <span class="imagery-credit" id="regional-credit" hidden></span>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="play" class="play-button" type="button" aria-label="Play replay" disabled><span aria-hidden="true"></span></button>
+            <div class="timeline">
+              <label class="sr-only" for="seek">Replay position</label>
+              <input id="seek" type="range" value="0" min="0" max="30" step="0.01" disabled />
+              <div class="time-labels">
+                <output id="elapsed" for="seek">0:00</output><span class="total-time">0:30</span>
+              </div>
+            </div>
+            <label class="sr-only" for="preview-speed">Preview speed</label>
+            <select id="preview-speed" title="Preview speed" disabled>
+              <option value="0.25">0.25×</option>
+              <option value="0.5">0.5×</option>
+              <option value="1" selected>1×</option>
+            </select>
+          </div>
+          <div class="viewer-tools">
+            <div class="map-tools" role="group" aria-label="Map controls">
+              <button id="satellite-view" type="button" aria-pressed="false" disabled>Satellite</button>
+              <button id="terrain-view" type="button" aria-pressed="false" disabled>Map</button>
+              <button id="overview" type="button" disabled>Fit route</button>
+            </div>
+            <button id="reset-view" class="reset-button" type="button" disabled><span aria-hidden="true">↺</span> Reset view</button>
+          </div>
+        </section>
+        <aside class="sidebar" aria-label="Route and export controls">
+          <section class="panel stats-panel" aria-labelledby="stats-title">
+            <div class="panel-heading"><h2 id="stats-title">Route details</h2><span id="pace-mode" hidden></span></div>
+            <dl class="stats">
+              <div><dt>Distance</dt><dd id="distance"><b id="distance-value">—</b><span id="distance-unit" hidden> km</span></dd></div>
+              <div><dt>Elevation gain</dt><dd id="gain"><b id="gain-value">—</b><span id="gain-unit" hidden> m</span></dd></div>
+            </dl>
+            <figure id="profile" class="profile" hidden>
+              <figcaption><span>Elevation profile</span><span id="elevation-range"></span></figcaption>
+              <div class="profile-plot">
+                <canvas id="elevation" height="62" role="img" aria-label="Route elevation profile"></canvas>
+                <span class="profile-cursor" aria-hidden="true"></span>
+              </div>
+            </figure>
+          </section>
+          <section class="panel import-panel">
+            <h2>Import a route</h2>
+            <input id="file" type="file" accept=".gpx,application/gpx+xml" hidden />
+            <button class="dropzone" type="button" id="dropzone">
+              <span class="upload-mark" aria-hidden="true"></span>
+              <span><strong>Choose GPX file</strong><small>or drop one here</small></span>
+            </button>
+            <div class="import-actions">
+              <button id="demo" class="link-button" type="button" hidden>Load demo</button>
+            </div>
+            <div class="feedback" id="import-feedback" hidden>
+              <p id="import-status" role="status"></p>
+              <progress id="import-progress" max="1" aria-label="Map preparation"></progress>
+              <button type="button" class="link-button" id="retry" hidden>Retry map download</button>
+            </div>
+          </section>
+          <section class="panel export-panel" aria-labelledby="export-title">
+            <h2 id="export-title">Save your replay</h2>
+            <p class="export-format">30 seconds · 1080 × 1920 · Stories &amp; Reels</p>
+            <button id="export" class="primary-button" type="button" disabled>Export MP4 <span aria-hidden="true">↓</span></button>
+            <a id="download" class="primary-button" href="#" hidden>Download MP4 <span aria-hidden="true">↓</span></a>
+            <div class="feedback" id="export-feedback" hidden>
+              <p id="export-status" role="status"></p>
+              <progress id="export-progress" max="1" aria-label="Video export"></progress>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

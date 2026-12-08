@@ -1,0 +1,34 @@
+{
+  "name": "trail-replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npm run build && npm start",
+    "build": "npm run typecheck && tsc -p tsconfig.server.json && vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server/server.js",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.2.0",
+    "@fontsource/dm-sans": "^5.2.0",
+    "express": "^5.1.0",
+    "maplibre-gl": "6.21.0",
+    "playwright": "1.55.1",
+    "pmtiles": "^4.3.0",
+    "saxes": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.0",
+    "@types/geojson": "^7946.0.16",
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vite": "^6.4.0"
+  }
+}

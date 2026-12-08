@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.data/
+.tools/
+test-results/
+.hallmark/
+.env*
+!.env.example
+*.gpx
+*.mp4
+*.pmtiles
+!/demo/harder-kulm.gpx
+!/demo/base.pmtiles
+!/demo/terrain.pmtiles
+!/demo/imagery.pmtiles

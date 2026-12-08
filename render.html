@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trail Replay renderer</title>
+  </head>
+  <body class="render-page">
+    <div id="render-map"></div>
+    <dl class="telemetry" id="render-telemetry" hidden>
+      <div><dt>Speed</dt><dd><b data-speed></b> <span>km/h</span></dd></div>
+      <div><dt>Distance</dt><dd><b data-distance></b> <span>km</span></dd></div>
+    </dl>
+    <p class="map-credits video-credits">
+      © OpenStreetMap contributors · Terrain by Mapterhorn<span id="render-terrain-credit" hidden></span>
+      <span class="imagery-credit" id="render-satellite-credit" hidden>EOxCloudless (cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 &amp; 2017)</span>
+      <span class="imagery-credit" id="render-regional-credit" hidden></span>
+      <span class="imagery-credit" id="render-credit-detail" hidden>openstreetmap.org/copyright · mapterhorn.com/attribution</span>
+    </p>
+    <script type="module" src="/src/render.ts"></script>
+  </body>
+</html>
